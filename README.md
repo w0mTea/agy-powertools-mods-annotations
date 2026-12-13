@@ -6,7 +6,7 @@
   <p><strong>简体中文</strong> | <a href="README_EN.md">English</a></p>
 </div>
 
-> **当前状态**：架构规划与设计文档阶段（开发代号 `v0.1.0-dev`，清单中已预置目标发布版本号 `0.1.0`；`sidecars/annotations/main.mjs`、安装脚本与测试尚未实现）。**请勿在实现完成前手动将本仓库复制到 `~/.gemini/config/plugins/`**，否则因 `sidecar.json` 启用 `restart_policy: always` 会在缺失入口文件时反复重启失败。详细技术契约见 [系统架构](docs/ARCHITECTURE.md)、[数据模型与协议](docs/DATA_MODEL.md) 和 [交互规范](docs/UX_SPEC.md)。
+> **当前状态**：`v0.1.0` 核心实现与单元测试已完成（Node `>= 22.13` 零外部运行时依赖，内置 `node:sqlite`）。详细技术契约见 [系统架构](docs/ARCHITECTURE.md)、[数据模型与协议](docs/DATA_MODEL.md) 和 [交互规范](docs/UX_SPEC.md)。
 
 ---
 
@@ -88,7 +88,7 @@ agy-powertools-mods-annotations/
 - **本地桌面打开 SSH 远端会话**：完整支持，批注仅保存于本地桌面并按独立 `scopeId` 隔离。
 - **Sidecar 运行于 WSL / SSH 远端主机**：不依赖 Powertools 私有桥接，按 [ARCHITECTURE.md](docs/ARCHITECTURE.md#4-平台支持矩阵本地--ssh--wsl2) 自动降级为离线管理或提示在本地桌面安装。
 
-### 安装与卸载（实现完成后启用）
+### 安装与卸载
 
 ```sh
 # macOS / Linux / WSL2 安装（实体复制到 ~/.gemini/config/plugins/agy-powertools-mods-annotations/）
@@ -138,7 +138,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1 -PurgeData
 ## 开发与测试
 
 ```sh
-# 单元测试命令（使用 Node.js 内置 node:test，待核心代码实现后启用）
+# 运行全部单元测试（使用 Node.js 内置 node:test，零外部依赖）
 npm test
 ```
 
