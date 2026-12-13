@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ptmod-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="ptmod-hl" x1="14" y1="26" x2="46" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="ptmod-pin" x1="40" y1="10" x2="54" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#ptmod-bg)"/>
+  <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="13.25" stroke="#94A3B8" stroke-opacity="0.24" stroke-width="1.5"/>
+  <path d="M42 12H50C51.1046 12 52 12.8954 52 14V29L46 25.2L40 29V14C40 12.8954 40.8954 12 42 12Z" fill="url(#ptmod-pin)"/>
+  <rect x="14" y="18" width="21" height="4" rx="2" fill="#CBD5E1" fill-opacity="0.88"/>
+  <rect x="14" y="27" width="32" height="8" rx="3" fill="url(#ptmod-hl)" fill-opacity="0.28"/>
+  <rect x="14" y="29" width="26" height="4" rx="2" fill="url(#ptmod-hl)"/>
+  <rect x="14" y="39" width="36" height="4" rx="2" fill="#CBD5E1" fill-opacity="0.62"/>
+  <rect x="14" y="47" width="24" height="4" rx="2" fill="#94A3B8" fill-opacity="0.5"/>
+</svg>

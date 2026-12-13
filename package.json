@@ -1,0 +1,21 @@
+{
+  "name": "agy-powertools-mods-annotations",
+  "version": "0.1.0",
+  "description": "Private reading-style text highlights, annotations, and bookmarks for Antigravity 2.0 (Agy Powertools companion mod).",
+  "private": true,
+  "license": "MIT",
+  "author": "w0mTea",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/w0mTea/agy-powertools-mods-annotations.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "install:local": "node scripts/install.mjs",
+    "uninstall:local": "node scripts/uninstall.mjs"
+  }
+}
