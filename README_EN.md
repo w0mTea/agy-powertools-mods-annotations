@@ -30,6 +30,74 @@
 
 ---
 
+## Usage Guide
+
+After [installing](#requirements-platform-scope--installation) and restarting Antigravity 2.0, you can highlight, annotate, and bookmark any completed conversation right away. (In-page highlighting requires local CDP debugging enabled via Powertools; even when CDP is disconnected, the native Aux Pane still works offline for browsing, searching, editing, and exporting saved notes.)
+
+### 1. Highlighting & Quick Annotation
+
+- Select text inside an **AI response** (paragraphs, lists, tables, or code blocks), **user message**, or **expanded original thinking block**. Releasing the mouse opens a lightweight floating toolbar above the selection—never stealing focus, never intercepting `Cmd/Ctrl+C`, and coexisting cleanly with Antigravity's native Quote / Side Chat bar:
+  - Click any of the **5 color swatches** (Amber, Emerald, Sky, Rose, Violet) to highlight immediately;
+  - Click **Annotate** (`批注`) to highlight with your default color and open the note editor;
+  - Click **Copy** (`复制`) to copy the selected passage to your clipboard.
+- Streaming messages pause toolbar and creation actions until generation finishes, while earlier completed turns remain annotatable. Click outside or press `Esc` to dismiss the toolbar.
+
+<p align="center">
+  <img src="assets/screenshots/selection-toolbar.png" width="760" alt="Selection toolbar: 5 highlight colors, quick annotate & copy, coexisting cleanly with native quote actions" />
+</p>
+
+### 2. Editing Notes, Tags & Quoting Back
+
+- Click any existing highlight to open its edit popover (selecting text that overlaps 1 existing highlight also opens it directly; spanning 2 or more highlights opens a compact conflict picker):
+  - **Colors & private notes**: Switch colors at the top and write private notes below (`Cmd/Ctrl+Enter` saves without triggering chat submission). Unsaved changes trigger a lightweight confirmation before discarding on `Esc`, outside click, or conversation switch.
+  - **Tags & undoable delete**: Add up to 12 tags per item (press Enter or comma to confirm). Deleting an item triggers an **8-second Undo toast** synced across both panel entrypoints.
+  - **Copy vs. Quote to Composer**: **Copy** (`复制`) writes only to your system clipboard. **Quote to Composer** (`引用到输入框`) safely appends the excerpt to the active chat draft without overwriting existing text or auto-sending—and falls back to clipboard copy with a toast notice if editor state cannot be verified.
+
+<p align="center">
+  <img src="assets/screenshots/annotation-popover.png" width="760" alt="Inline highlights & edit popover: switch colors, write notes, add tags, and quote back to the chat input" />
+</p>
+
+### 3. Whole-Message Bookmarks & Message Summary
+
+- Without selecting text, click the **bookmark icon** in the bottom action bar of an AI response or user message (with a live count badge) to open that message's private summary popover:
+  - Add or edit a **whole-message bookmark/memo** (up to 1 active bookmark per logical message, coexisting freely with inline highlights);
+  - Review, edit, or delete every highlight and bookmark belonging to that message in one place.
+
+### 4. Dual-Entry Management Panel & Export/Import
+
+Two live-synced panel entrypoints share full-text search, multi-faceted filtering, and export/import:
+
+- **In-Page Quick Drawer**: Open from the **Annotations** (`批注`) row inside the right-hand Overview pane (right below Plugins `>`) or with the hotkey (`Ctrl+Shift+A` on macOS / `Alt+A` on Windows/Linux). Click `< Back to Overview` (`< 返回概览`) to return.
+  - Search across quotes, notes, tags, and conversation titles, and filter by **color**, **type** (Highlights only / With notes / Bookmarks / Orphaned & conflicts), or **tag**;
+  - Click **Export Markdown** (`导出 Markdown`) to expand the export/import section for CommonMark-escaped Markdown reading notes (current or all sessions) as well as lossless JSON backup and previewed transactional import.
+
+<p align="center">
+  <img src="assets/screenshots/quick-drawer-export.png" width="380" alt="In-page quick drawer & export panel: search, multi-faceted filters, and Markdown export / JSON import" />
+</p>
+
+- **Native Aux Pane**: Switch to the **Annotations** tab in Antigravity's native right-hand Aux Pane for a full-width management view:
+  - Toggle between **Current Session** and **All Sessions**, click any card to scroll directly to its anchor with a pulse highlight (cross-conversation cards automatically navigate to the target conversation and expand collapsed thinking blocks when needed);
+  - Includes a target window selector when multiple Antigravity windows are open, and remains usable offline for browsing, editing, and exporting when CDP is disconnected.
+
+<p align="center">
+  <img src="assets/screenshots/aux-pane.png" width="760" alt="Native Aux Pane: switch between current and all conversations with multi-faceted filtering and live sync" />
+</p>
+
+### 5. Keyboard Shortcuts & Settings
+
+Click **Settings** (`设置`) in the panel header to configure language (`Auto` / `简体中文` / `English`), trigger mode (Selection toolbar vs. Hotkey-only), highlight intensity (Normal / High contrast), default color, message action-bar icon visibility, and custom keybindings (with conflict warnings, clear, and reset-to-default).
+
+Default platform-safe shortcuts (automatically ignored while typing in inputs or during IME composition):
+
+| Action | macOS Default | Windows / Linux Default |
+| :--- | :--- | :--- |
+| Highlight selection with default color | `Ctrl+Shift+H` | `Alt+H` |
+| Highlight selection & open note editor | `Ctrl+Shift+N` | `Alt+N` |
+| Toggle in-page quick drawer | `Ctrl+Shift+A` | `Alt+A` |
+| Save note in edit popover | `Cmd+Enter` | `Ctrl+Enter` |
+
+---
+
 ## Requirements, Platform Scope & Installation
 
 - **Antigravity 2.0** desktop client.
