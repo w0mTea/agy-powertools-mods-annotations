@@ -6,7 +6,7 @@
   <p><a href="README.md">简体中文</a> | <strong>English</strong></p>
 </div>
 
-> **Status**: Architecture & specification phase (`v0.1.0-dev`; manifests declare target version `0.1.0`, while `sidecars/annotations/main.mjs`, installers, and `tests/` are not yet implemented). **Do not copy this repository into `~/.gemini/config/plugins/` yet**, because `sidecar.json` sets `restart_policy: always` and would retry repeatedly until `main.mjs` exists. Detailed technical contracts are in [Architecture](docs/ARCHITECTURE.md), [Data Model & Protocol](docs/DATA_MODEL.md), and [UX Specification](docs/UX_SPEC.md) (in Chinese).
+> **Status**: `v0.1.0` core implementation and unit test suite complete (zero external runtime dependencies, Node.js `>= 22.13` with built-in `node:sqlite`). Detailed technical contracts are in [Architecture](docs/ARCHITECTURE.md), [Data Model & Protocol](docs/DATA_MODEL.md), and [UX Specification](docs/UX_SPEC.md) (in Chinese).
 
 ---
 
@@ -37,7 +37,7 @@
 - **Node.js `>= 22.13`** (with built-in `node:sqlite`; or Antigravity's bundled `agy-node` detected by the installer—**zero `npm install` required**).
 - **Platform support**: Full support on local macOS/Windows/Linux desktops; SSH sessions opened from local desktop store annotations locally isolated by `scopeId`; WSL/remote sidecar scenarios degrade gracefully without depending on Powertools private bridges (see [ARCHITECTURE.md](docs/ARCHITECTURE.md)).
 
-Once implementation is complete:
+To install or uninstall:
 
 ```sh
 # macOS / Linux / WSL2 install (real file copy, never symlink)
@@ -87,7 +87,7 @@ This plugin strictly adheres to the [Agy Powertools Companion Plugin Authoring G
 ## Development & License
 
 ```sh
-# Built-in node:test suite (enabled once core modules are implemented)
+# Built-in node:test suite (zero external dependencies)
 npm test
 ```
 

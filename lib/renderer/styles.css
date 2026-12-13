@@ -1,0 +1,676 @@
+/* Isolated styles for agy-powertools-mods-annotations
+   All host CSS variables include explicit fallbacks so the UI renders cleanly
+   even when Powertools or sidecar_sdk/preload.js is absent. */
+
+:root {
+  --ptmod-bg: var(--background, #ffffff);
+  --ptmod-card: var(--card, #f8fafc);
+  --ptmod-sidebar: var(--sidebar, #f1f5f9);
+  --ptmod-border: var(--border, rgba(148, 163, 184, 0.34));
+  --ptmod-fg: var(--foreground, #0f172a);
+  --ptmod-muted: var(--muted-foreground, #64748b);
+  --ptmod-primary: var(--primary, #2563eb);
+  --ptmod-fw-med: var(--agy-fw-medium, 500);
+  --ptmod-fw-semi: var(--agy-fw-semibold, 600);
+  --ptmod-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+}
+
+:root.dark,
+body[data-agy-theme="dark"],
+:host([data-theme="dark"]) {
+  --ptmod-bg: var(--background, #0f172a);
+  --ptmod-card: var(--card, #1e293b);
+  --ptmod-sidebar: var(--sidebar, #0b1120);
+  --ptmod-border: var(--border, rgba(148, 163, 184, 0.24));
+  --ptmod-fg: var(--foreground, #f1f5f9);
+  --ptmod-muted: var(--muted-foreground, #94a3b8);
+  --ptmod-primary: var(--primary, #38bdf8);
+  --ptmod-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* CSS Custom Highlight API rules — strictly background-color + progressive dotted underline
+   Never override color (preserves code syntax highlighting) and never rely on border/box-shadow/animation */
+::highlight(ptmod-annotations-amber) { background-color: rgba(251, 191, 36, 0.44); }
+::highlight(ptmod-annotations-emerald) { background-color: rgba(52, 211, 153, 0.36); }
+::highlight(ptmod-annotations-sky) { background-color: rgba(56, 189, 248, 0.36); }
+::highlight(ptmod-annotations-rose) { background-color: rgba(251, 113, 133, 0.34); }
+::highlight(ptmod-annotations-violet) { background-color: rgba(167, 139, 250, 0.34); }
+
+::highlight(ptmod-annotations-amber-noted) {
+  background-color: rgba(251, 191, 36, 0.44);
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #b45309;
+}
+::highlight(ptmod-annotations-emerald-noted) {
+  background-color: rgba(52, 211, 153, 0.36);
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #047857;
+}
+::highlight(ptmod-annotations-sky-noted) {
+  background-color: rgba(56, 189, 248, 0.36);
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #0369a1;
+}
+::highlight(ptmod-annotations-rose-noted) {
+  background-color: rgba(251, 113, 133, 0.34);
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #be123c;
+}
+::highlight(ptmod-annotations-violet-noted) {
+  background-color: rgba(167, 139, 250, 0.34);
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: #6d28d9;
+}
+
+::highlight(ptmod-annotations-pulse) {
+  background-color: rgba(56, 189, 248, 0.56);
+}
+
+:root[data-ptmod-annotations-contrast="high"]::highlight(ptmod-annotations-amber),
+:root[data-ptmod-annotations-contrast="high"]::highlight(ptmod-annotations-amber-noted) { background-color: rgba(251, 191, 36, 0.58); }
+:root[data-ptmod-annotations-contrast="high"]::highlight(ptmod-annotations-emerald),
+:root[data-ptmod-annotations-contrast="high"]::highlight(ptmod-annotations-emerald-noted) { background-color: rgba(52, 211, 153, 0.50); }
+:root[data-ptmod-annotations-contrast="high"]::highlight(ptmod-annotations-sky),
+:root[data-ptmod-annotations-contrast="high"]::highlight(ptmod-annotations-sky-noted) { background-color: rgba(56, 189, 248, 0.50); }
+:root[data-ptmod-annotations-contrast="high"]::highlight(ptmod-annotations-rose),
+:root[data-ptmod-annotations-contrast="high"]::highlight(ptmod-annotations-rose-noted) { background-color: rgba(251, 113, 133, 0.48); }
+:root[data-ptmod-annotations-contrast="high"]::highlight(ptmod-annotations-violet),
+:root[data-ptmod-annotations-contrast="high"]::highlight(ptmod-annotations-violet-noted) { background-color: rgba(167, 139, 250, 0.48); }
+
+:root.dark::highlight(ptmod-annotations-amber),
+:root.dark::highlight(ptmod-annotations-amber-noted) { background-color: rgba(245, 158, 11, 0.32); }
+:root.dark::highlight(ptmod-annotations-emerald),
+:root.dark::highlight(ptmod-annotations-emerald-noted) { background-color: rgba(16, 185, 129, 0.30); }
+:root.dark::highlight(ptmod-annotations-sky),
+:root.dark::highlight(ptmod-annotations-sky-noted) { background-color: rgba(14, 165, 233, 0.30); }
+:root.dark::highlight(ptmod-annotations-rose),
+:root.dark::highlight(ptmod-annotations-rose-noted) { background-color: rgba(244, 63, 94, 0.30); }
+:root.dark::highlight(ptmod-annotations-violet),
+:root.dark::highlight(ptmod-annotations-violet-noted) { background-color: rgba(139, 92, 246, 0.32); }
+
+.ptmod-annotations-aux-body {
+  margin: 0;
+  padding: 0;
+  background: var(--ptmod-bg);
+  color: var(--ptmod-fg);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#ptmod-aux-root {
+  height: 100%;
+}
+
+.ptmod-annotations-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--ptmod-bg);
+  color: var(--ptmod-fg);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.ptmod-annotations-panel * {
+  box-sizing: border-box;
+}
+
+.ptmod-annotations-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ptmod-border);
+  background: var(--ptmod-sidebar);
+}
+
+.ptmod-annotations-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px 4px 4px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ptmod-fg);
+  font: inherit;
+  font-size: 13px;
+  font-weight: var(--ptmod-fw-med);
+  cursor: pointer;
+}
+.ptmod-annotations-back-btn:hover {
+  background: var(--ptmod-card);
+}
+
+.ptmod-annotations-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ptmod-border);
+  background: var(--ptmod-sidebar);
+}
+
+.ptmod-annotations-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.ptmod-annotations-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ptmod-muted);
+  padding: 4px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: var(--ptmod-fw-med);
+}
+
+.ptmod-annotations-tab.is-active {
+  background: var(--ptmod-card);
+  color: var(--ptmod-fg);
+  border-color: var(--ptmod-border);
+}
+
+.ptmod-annotations-header-actions,
+.ptmod-annotations-row,
+.ptmod-annotations-color-row,
+.ptmod-annotations-filter-row,
+.ptmod-annotations-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ptmod-annotations-banner {
+  padding: 8px 12px;
+  font-size: 12px;
+  border-bottom: 1px solid var(--ptmod-border);
+}
+.ptmod-annotations-banner--info { background: rgba(56, 189, 248, 0.14); }
+.ptmod-annotations-banner--warn { background: rgba(251, 191, 36, 0.18); }
+.ptmod-annotations-banner--error { background: rgba(244, 63, 94, 0.18); }
+
+.ptmod-annotations-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--ptmod-border);
+  font-size: 12px;
+}
+
+.ptmod-annotations-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ptmod-border);
+}
+
+.ptmod-annotations-input,
+.ptmod-annotations-select,
+.ptmod-annotations-textarea {
+  width: 100%;
+  border: 1px solid var(--ptmod-border);
+  background: var(--ptmod-card);
+  color: var(--ptmod-fg);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font: inherit;
+}
+
+.ptmod-annotations-input--sm {
+  width: auto;
+  min-width: 110px;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+
+.ptmod-annotations-textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.ptmod-annotations-btn {
+  border: 1px solid var(--ptmod-border);
+  background: var(--ptmod-card);
+  color: var(--ptmod-fg);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ptmod-annotations-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ptmod-annotations-btn--primary {
+  background: var(--ptmod-primary);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.ptmod-annotations-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ptmod-muted);
+}
+.ptmod-annotations-btn--ghost:hover,
+.ptmod-annotations-btn--ghost.is-active {
+  background: var(--ptmod-card);
+  color: var(--ptmod-fg);
+}
+
+.ptmod-annotations-btn--danger {
+  background: transparent;
+  border-color: transparent;
+  color: #e11d48;
+}
+
+.ptmod-annotations-chip {
+  border: 1px solid var(--ptmod-border);
+  background: transparent;
+  color: var(--ptmod-muted);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.ptmod-annotations-chip.is-active {
+  background: var(--ptmod-primary);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.ptmod-annotations-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+}
+.ptmod-annotations-dot.is-active { border-color: var(--ptmod-fg); transform: scale(1.08); }
+.ptmod-annotations-dot--amber { background: #f59e0b; }
+.ptmod-annotations-dot--emerald { background: #10b981; }
+.ptmod-annotations-dot--sky { background: #0ea5e9; }
+.ptmod-annotations-dot--rose { background: #f43f5e; }
+.ptmod-annotations-dot--violet { background: #8b5cf6; }
+
+.ptmod-annotations-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ptmod-annotations-empty {
+  color: var(--ptmod-muted);
+  text-align: center;
+  padding: 28px 16px;
+  font-size: 12px;
+}
+
+.ptmod-annotations-card {
+  border: 1px solid var(--ptmod-border);
+  border-left: 3px solid var(--ptmod-primary);
+  background: var(--ptmod-card);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.ptmod-annotations-color-amber { border-left-color: #f59e0b; }
+.ptmod-annotations-color-emerald { border-left-color: #10b981; }
+.ptmod-annotations-color-sky { border-left-color: #0ea5e9; }
+.ptmod-annotations-color-rose { border-left-color: #f43f5e; }
+.ptmod-annotations-color-violet { border-left-color: #8b5cf6; }
+
+.ptmod-annotations-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ptmod-annotations-badges,
+.ptmod-annotations-tags,
+.ptmod-annotations-tags-edit {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.ptmod-annotations-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--ptmod-border);
+  color: var(--ptmod-muted);
+}
+.ptmod-annotations-badge--bm { color: var(--ptmod-primary); border-color: var(--ptmod-primary); }
+.ptmod-annotations-badge--state-orphaned,
+.ptmod-annotations-badge--state-conflict { color: #e11d48; border-color: #e11d48; }
+.ptmod-annotations-badge--state-ambiguous,
+.ptmod-annotations-badge--state-hidden { color: #d97706; border-color: #d97706; }
+
+.ptmod-annotations-time {
+  font-size: 11px;
+  color: var(--ptmod-muted);
+}
+
+.ptmod-annotations-quote {
+  margin: 0;
+  padding: 4px 8px;
+  border-left: 2px solid var(--ptmod-border);
+  font-size: 12px;
+  color: var(--ptmod-fg);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 88px;
+  overflow: hidden;
+}
+
+.ptmod-annotations-note {
+  margin: 0;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ptmod-annotations-tag {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--ptmod-sidebar);
+  color: var(--ptmod-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ptmod-annotations-tag-x {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.ptmod-annotations-group-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--ptmod-border);
+  background: var(--ptmod-sidebar);
+  color: var(--ptmod-fg);
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: var(--ptmod-fw-med);
+}
+
+.ptmod-annotations-group-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+  padding-left: 6px;
+}
+
+.ptmod-annotations-subpane {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ptmod-border);
+  background: var(--ptmod-sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.ptmod-annotations-subpane-title {
+  font-weight: var(--ptmod-fw-semi);
+}
+
+.ptmod-annotations-field,
+.ptmod-annotations-hotkey-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ptmod-annotations-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.ptmod-annotations-toast-host {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.ptmod-annotations-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--ptmod-card);
+  border: 1px solid var(--ptmod-border);
+  box-shadow: var(--ptmod-shadow);
+  font-size: 12px;
+}
+
+/* External Portal floating UI (outside React root, inside Shadow Root) */
+.ptmod-annotations-portal-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ptmod-fg);
+}
+
+.ptmod-annotations-toolbar,
+.ptmod-annotations-popover,
+.ptmod-annotations-drawer-shell {
+  pointer-events: auto;
+}
+
+.ptmod-annotations-toolbar {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--ptmod-card);
+  border: 1px solid var(--ptmod-border);
+  box-shadow: var(--ptmod-shadow);
+}
+
+.ptmod-annotations-popover {
+  position: fixed;
+  width: min(320px, calc(100vw - 24px));
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--ptmod-card);
+  border: 1px solid var(--ptmod-border);
+  box-shadow: var(--ptmod-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Native-styled row inside Antigravity's right-side Overview Panel (replaces floating FAB) */
+.ptmod-annotations-overview-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--foreground, #e2e8f0);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+.ptmod-annotations-overview-row:hover {
+  background: color-mix(in srgb, var(--foreground, #f1f5f9) 7%, transparent);
+}
+.ptmod-annotations-overview-row.is-active {
+  background: color-mix(in srgb, var(--primary, #38bdf8) 14%, transparent);
+}
+.ptmod-annotations-overview-icon {
+  flex: none;
+  color: var(--muted-foreground, #94a3b8);
+}
+.ptmod-annotations-overview-row.is-active .ptmod-annotations-overview-icon {
+  color: var(--primary, #38bdf8);
+}
+.ptmod-annotations-overview-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ptmod-annotations-overview-count {
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground, #f1f5f9) 10%, transparent);
+  color: var(--muted-foreground, #94a3b8);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.ptmod-annotations-overview-chevron {
+  flex: none;
+  color: var(--muted-foreground, #94a3b8);
+  opacity: 0.75;
+}
+
+.ptmod-annotations-drawer-shell {
+  position: fixed;
+  top: 44px;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 42vw);
+  border-left: 1px solid var(--ptmod-border);
+  box-shadow: var(--ptmod-shadow);
+  background: var(--ptmod-bg);
+}
+
+/* Native-styled icon button mounted inside the message bottom action bar (zero text nodes; count rendered via CSS) */
+.ptmod-annotations-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted-foreground, #8b949e);
+  cursor: pointer;
+  vertical-align: middle;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.ptmod-annotations-action-btn:hover {
+  color: var(--foreground, #f1f5f9);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.ptmod-annotations-action-btn.is-bookmarked {
+  color: #f59e0b;
+}
+.ptmod-annotations-action-btn.has-items::after {
+  content: attr(data-count);
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ptmod-annotations-tooltip {
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ptmod-card);
+  color: var(--ptmod-fg);
+  border: 1px solid var(--ptmod-border);
+  box-shadow: var(--ptmod-shadow);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+  z-index: 2147483001;
+}
+.ptmod-annotations-tooltip.is-below {
+  transform: translate(-50%, 0);
+}
+
+.ptmod-annotations-pulse-rect {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 4px;
+  border: 2px solid var(--ptmod-primary);
+  background: rgba(56, 189, 248, 0.22);
+  animation: ptmod-pulse-fade 1.8s ease-out forwards;
+}
+
+@keyframes ptmod-pulse-fade {
+  0% { opacity: 0.95; transform: scale(1.015); }
+  50% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptmod-annotations-pulse-rect {
+    animation: none;
+    transition: opacity 0.2s linear;
+  }
+}
