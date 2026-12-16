@@ -90,6 +90,36 @@ test('schema enforces UTF-16 half-open offset invariant and rejects invalid anch
   assert.equal(settings.hotkeys.toggleDrawer, 'Ctrl+Shift+A');
 });
 
+test('sort preferences and cross-role positions round-trip without changing legacy anchors', () => {
+  const dir = makeTempDir();
+  const store = new AnnotationStore({
+    dbPath: join(dir, 'annotations.db'),
+    backupsPath: join(dir, 'backups'),
+    corruptPath: join(dir, 'corrupt')
+  });
+  try {
+    assert.equal(store.getSettings().sortBy, 'createdAt');
+    assert.equal(store.getSettings().sortDirection, 'desc');
+    store.updateSettings({ sortBy: 'conversation' });
+    store.updateSettings({ sortDirection: 'asc' });
+    assert.equal(store.getSettings().sortBy, 'conversation');
+    assert.equal(store.getSettings().sortDirection, 'asc');
+    assert.throws(() => validateSettingsPatch({ sortBy: 'updatedAt' }), /Invalid sortBy/);
+    assert.throws(() => validateSettingsPatch({ sortDirection: 'up' }), /Invalid sortDirection/);
+
+    const input = sampleHighlight({ role: 'thinking' });
+    assert.equal(validateCreateAnnotationInput(input).anchor.message.conversationIndex, undefined);
+    Object.assign(input.anchor.message, { conversationIndex: 5, blockIndex: 0 });
+    store.createAnnotation(input);
+    assert.deepEqual(store.queryAnnotations().items[0].anchor.message, input.anchor.message);
+    input.anchor.message.conversationIndex = -1;
+    assert.throws(() => validateCreateAnnotationInput(input), /Invalid conversationIndex/);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('SQLite store handles CRUD, optimistic locking, idempotency, overlaps, bookmarks, and 8s undo', () => {
   const dir = makeTempDir();
   let fakeNow = Date.parse('2026-12-13T10:00:00.000Z');

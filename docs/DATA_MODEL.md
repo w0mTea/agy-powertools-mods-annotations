@@ -134,7 +134,8 @@ interface MessageLocator {
   stepIndex?: number;         // 可选，非负安全整数
   blockIndex?: number;        // 可选，同一回复内多个思考块的顺序号
   parentMessageKey?: string;  // 可选，思考块归属的父级回复键
-  messageIndex: number;       // 同会话内出现序号（仅作搜索提示）
+  messageIndex: number;       // 同一角色内的出现序号，用于辅助定位
+  conversationIndex?: number; // 用户消息和 AI 回复共用的页面序号，思考块沿用所属回复的序号，仅用于排序
   messageFingerprint: string; // 16 位小写十六进制 SHA-256(projection.text)
   projectionVersion: 1;       // 对应 lib/shared/projection.mjs 文本投影版本
 }
@@ -163,7 +164,7 @@ type Anchor =
   "schemaVersion": 1,
   "revision": 12,
   "exportedAt": "2026-12-13T10:00:00.000Z",
-  "pluginVersion": "0.1.0",
+  "pluginVersion": "0.1.1",
   "scope": "all",
   "includeSettings": false,
   "conversations": [
@@ -279,6 +280,8 @@ interface WindowContext {
   "schemaVersion": 1,
   "language": "auto",
   "triggerMode": "selection",
+  "sortBy": "createdAt",
+  "sortDirection": "desc",
   "defaultColor": "amber",
   "highlightIntensity": "normal",
   "highContrast": false,
@@ -291,6 +294,7 @@ interface WindowContext {
 }
 ```
 
+- `sortBy` 可选 `createdAt`（添加时间）或 `conversation`（对话顺序）。`sortDirection` 可选 `asc`（正序）或 `desc`（倒序）。两个管理面板共享这两项设置。
 - **平台默认热键（P2-01）**：
   - **macOS**：默认 `Ctrl+Shift+H` / `Ctrl+Shift+N` / `Ctrl+Shift+A`（避免 `Option+N/H/A` 触发 ABC 布局的死键/特殊拉丁字符）。
   - **Windows / Linux**：默认 `Alt+H` / `Alt+N` / `Alt+A`。

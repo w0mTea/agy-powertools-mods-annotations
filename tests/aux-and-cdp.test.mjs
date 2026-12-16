@@ -184,9 +184,14 @@ test('CdpHost enforces execution context isolation, least-privilege RPC, multi-w
       rawPayload: JSON.stringify({
         requestId: 'r4',
         method: 'reportWindowContext',
-        params: { conversationId: 'conv-other', focused: true }
+        params: {
+          conversationId: 'conv-other', focused: true,
+          positions: { ann_12345678: [2, 0, -1], ann_98765432: [1, 0, 'invalid'], bad: [0, 0, 0] }
+        }
       })
     });
+    assert.deepEqual(host.getWindows({ includePositions: true })[0].positions, { ann_12345678: [2, 0, -1] });
+    assert.equal(host.getWindows()[0].positions, undefined);
     const afterNav = await host.handleRendererRpc({
       windowId: 'win_A',
       executionContextId: 10,
