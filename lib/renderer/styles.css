@@ -219,6 +219,10 @@ body[data-agy-theme="dark"],
   border-bottom: 1px solid var(--ptmod-border);
 }
 
+.ptmod-annotations-sort {
+  justify-content: space-between;
+}
+
 .ptmod-annotations-input,
 .ptmod-annotations-select,
 .ptmod-annotations-textarea {

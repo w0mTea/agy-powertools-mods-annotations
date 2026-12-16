@@ -6,7 +6,7 @@
   <p><a href="README.md">简体中文</a> | <strong>English</strong></p>
 </div>
 
-> **Status**: `v0.1.0` core implementation and unit test suite complete (zero external runtime dependencies, Node.js `>= 22.13` with built-in `node:sqlite`). Detailed technical contracts are in [Architecture](docs/ARCHITECTURE.md), [Data Model & Protocol](docs/DATA_MODEL.md), and [UX Specification](docs/UX_SPEC.md) (in Chinese).
+> **Status**: `v0.1.1` core implementation and unit test suite complete (zero external runtime dependencies, Node.js `>= 22.13` with built-in `node:sqlite`). Detailed technical contracts are in [Architecture](docs/ARCHITECTURE.md), [Data Model & Protocol](docs/DATA_MODEL.md), and [UX Specification](docs/UX_SPEC.md) (in Chinese).
 
 ---
 
@@ -65,7 +65,9 @@ After [installing](#requirements-platform-scope--installation) and restarting An
 
 ### 4. Dual-Entry Management Panel & Export/Import
 
-Two live-synced panel entrypoints share full-text search, multi-faceted filtering, and export/import:
+The quick drawer and the native side panel share search, filters, sorting, and import/export controls.
+
+Below the search box, choose **Date added** or **Chat order**, then **Asc** or **Desc**. Newest annotations appear first by default. Editing a note leaves its date added unchanged. Choose **Chat order** and **Asc** to read from top to bottom. Both panels remember and share your sort preferences.
 
 - **In-Page Quick Drawer**: Open from the **Annotations** (`批注`) row inside the right-hand Overview pane (right below Plugins `>`) or with the hotkey (`Ctrl+Shift+A` on macOS / `Alt+A` on Windows/Linux). Click `< Back to Overview` (`< 返回概览`) to return.
   - Search across quotes, notes, tags, and conversation titles, and filter by **color**, **type** (Highlights only / With notes / Bookmarks / Orphaned & conflicts), or **tag**;
