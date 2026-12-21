@@ -164,7 +164,7 @@ type Anchor =
   "schemaVersion": 1,
   "revision": 12,
   "exportedAt": "2026-12-13T10:00:00.000Z",
-  "pluginVersion": "0.1.1",
+  "pluginVersion": "0.1.2",
   "scope": "all",
   "includeSettings": false,
   "conversations": [
