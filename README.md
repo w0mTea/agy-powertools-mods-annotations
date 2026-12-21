@@ -105,7 +105,7 @@
 
 ```text
 agy-powertools-mods-annotations/
-├── LICENSE                         # MIT 许可证
+├── LICENSE                         # MITNC-1.0 许可证
 ├── README.md                       # 简体中文说明（本文件）
 ├── README_EN.md                    # English documentation
 ├── package.json                    # ESM 配置、Node >= 22.13 声明与脚本（零运行时依赖）
@@ -214,6 +214,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1 -PurgeData
 npm test
 ```
 
-## 开源许可
+## 许可证
 
-本项目基于 [MIT License](LICENSE) 开源，由社区独立维护。
+本项目由社区独立维护，采用 [MITNC-1.0（MIT + NO CLAUDE）](LICENSE) 许可证。符合许可条件的用户可以商用、修改和分发本项目。第 2 条列明了 Anthropic 及其他被排除的主体。再分发时须保留许可声明和排除条款。

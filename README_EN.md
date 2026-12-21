@@ -162,4 +162,4 @@ This plugin strictly adheres to the [Agy Powertools Companion Plugin Authoring G
 npm test
 ```
 
-Licensed under the [MIT License](LICENSE). Independently maintained by the community.
+This community-maintained project uses the [MITNC-1.0 (MIT + NO CLAUDE) License](LICENSE). It permits commercial use, modification, and distribution by eligible users. Section 2 excludes Anthropic and the other parties it defines. Redistributors must preserve the license notices and the exclusion.
