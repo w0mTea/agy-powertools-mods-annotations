@@ -1,7 +1,7 @@
 {
   "name": "agy-powertools-mods-annotations",
   "displayName": "Annotations for Powertools",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": "w0mTea",
   "description": "Local-only reading highlights, margin annotations, bookmarks, and a unified management panel for long Antigravity conversations.",
   "logo": "assets/logo.svg"

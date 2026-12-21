@@ -164,7 +164,7 @@ type Anchor =
   "schemaVersion": 1,
   "revision": 12,
   "exportedAt": "2026-12-13T10:00:00.000Z",
-  "pluginVersion": "0.1.2",
+  "pluginVersion": "0.1.3",
   "scope": "all",
   "includeSettings": false,
   "conversations": [
@@ -383,6 +383,8 @@ interface ProtocolResponse<T = unknown> {
 
 - **Renderer → Host RPC**：`getWindowSnapshot`、`queryAnnotations`、`reportWindowContext`、`claimPendingJump`、`createAnnotation`、`updateAnnotation`、`deleteAnnotation`、`restoreAnnotation`、`updateSettings`、`requestJump`、`ackJump`、`requestQuote`、`ackQuote`、`exportCurrentMarkdown`
 - **Host → Renderer 推送**：`stateChanged`、`jumpToAnnotation`、`quoteToComposer`、`contextRevoked`
+
+`reportWindowContext` 上报当前会话标题，也可通过 `sidebarTitles` 同步侧栏中已加载且有批注的其他本地会话名称。每次最多上报 100 条 `{ conversationId, title }`。侧栏改名不会创建新会话，也不会修改批注或其他会话的访问时间。同一批次有标题实际变化时，存储层将 `revision` 递增一次，提交后通知快捷抽屉和 Aux Pane 刷新。变更通知只包含范围、会话 ID 和版本信息，不附带标题正文。
 
 ---
 

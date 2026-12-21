@@ -106,6 +106,20 @@ test('Aux server enforces token length-safe auth, Origin checks, empty shell, an
     store.updateSettings({ highlightIntensity: 'high' });
     const second = await reader.read();
     assert.ok(second.value.includes('event: state-changed'));
+
+    const revision = store.getRevision();
+    const renamed = { conversationId: 'conv-priv', title: 'Updated private title' };
+    store.upsertConversation(renamed);
+    assert.equal(store.getRevision(), revision + 1);
+    const renameEvent = await reader.read();
+    assert.match(renameEvent.value, /event: state-changed/);
+    assert.match(renameEvent.value, /conversation-renamed/);
+    assert.ok(!renameEvent.value.includes(renamed.title));
+    store.upsertConversation(renamed);
+    store.upsertConversation({ ...renamed, title: '  ' });
+    assert.equal(store.getRevision(), revision + 1);
+    const refreshed = await fetch(`${aux.origin}/api/state`, { headers: { 'x-sidecar-token': token } });
+    assert.equal((await refreshed.json()).result.conversations[0].title, renamed.title);
     ac.abort();
   } finally {
     await aux.close();
