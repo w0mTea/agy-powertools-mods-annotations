@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 import { setTimeout as delay } from 'node:timers/promises';
-import { buildRendererBundle } from '../lib/cdp-host.mjs';
+import { buildRendererBundle, CdpHost } from '../lib/cdp-host.mjs';
+import { AnnotationStore } from '../lib/store.mjs';
 import { sha256Hex16 } from '../lib/shared/projection.mjs';
 
 const original = 'Original passage in a much older reply.';
@@ -31,13 +32,15 @@ function element(attrs = {}) {
     findAll(tag) {
       return [...(this.tagName === tag ? [this] : []), ...this.children.flatMap(node => node.findAll(tag))];
     },
-    addEventListener() {}, append() {}, remove() {}, contains: () => false, attachShadow: () => element(),
+    addEventListener(type, cb) { this[type] = cb; },
+    append() {}, remove() {}, contains: () => false, attachShadow: () => element(),
     querySelector: () => null, querySelectorAll: () => []
   };
 }
 
 async function mount(t, pages, {
-  latest = 'Original passage quoted in a later reply.', detached = false, initialPath = '/c/chat'
+  latest = 'Original passage quoted in a later reply.', detached = false, initialPath = '/c/chat',
+  host, sidebar = []
 } = {}) {
   const scrolled = [];
   const viewport = {
@@ -87,7 +90,8 @@ async function mount(t, pages, {
   const doc = {
     documentElement: element(), createElement: tag => Object.assign(element(), { tagName: tag }),
     createElementNS: () => element(),
-    querySelector: () => null, querySelectorAll: sel => sel.includes('conversation-view') ? [view] : [],
+    querySelector: sel => sidebar.find(row => sel.includes(`[data-cascade-id="${row.getAttribute('data-cascade-id')}"]`)),
+    querySelectorAll: sel => sel.includes('conversation-view') ? [view] : sel.includes('conversation-row-') ? sidebar : [],
     createRange: () => ({
       setStart() {}, setEnd() {}, getClientRects: () => [{ top: 480, left: 10, width: 150, height: 20 }]
     }),
@@ -102,6 +106,11 @@ async function mount(t, pages, {
     requestAnimationFrame: cb => setTimeout(cb, 0), cancelAnimationFrame: clearTimeout,
     MutationObserver: class { constructor(cb) { notify = cb; } observe() {} disconnect() {} },
     __ptmodAnnotationsHost(raw) {
+      if (host) {
+        return host.handleRendererRpc({
+          windowId: 'win', executionContextId: 1, verifiedContextId: 1, rawPayload: raw
+        }).then(payload => env.__ptmodAnnotationsClient.onHostMessage({ type: 'rpcResponse', payload }));
+      }
       const { method, params, requestId } = JSON.parse(raw);
       if (method === 'ackJump') ack.resolve(params);
       if (method === 'reportWindowContext') contexts.push(params.conversationId);
@@ -114,6 +123,10 @@ async function mount(t, pages, {
     }
   };
   env.window = env.top = env;
+  if (host) {
+    host.windows.set('win', { windowId: 'win', scopeId: 'local' });
+    host._broadcastToAllWindows = (type, payload) => env.__ptmodAnnotationsClient.onHostMessage({ type, payload });
+  }
   runInNewContext(buildRendererBundle({ windowId: 'win', generation: 1 }).source, env);
   const client = env.__ptmodAnnotationsClient;
   t.after(() => client.dispose());
@@ -129,6 +142,10 @@ async function mount(t, pages, {
   toggleDrawer();
   return {
     states, scrolled, viewport, contexts, toggleDrawer, location: env.location, loads: () => loads,
+    allSessions: () => drawer.findAll('button').filter(b => b.getAttribute('role') === 'tab')[1].click({}),
+    groupTitles: () => drawer.findAll('span').map(el => el.textContent).filter(text => /^▾ /.test(text)).sort(),
+    search: value => drawer.findAll('input')[0].input({ target: { value } }),
+    async report() { doc.visibilitychange(); await delay(15); },
     async receiveStaleSnapshot() {
       client.onHostMessage({ type: 'stateChanged' });
       await delay(15);
@@ -149,6 +166,65 @@ async function mount(t, pages, {
     }
   };
 }
+
+test('All Sessions picks up active and inactive renames without an annotation edit', async t => {
+  const store = new AnnotationStore({ dbPath: ':memory:' });
+  const host = new CdpHost({ store });
+  t.after(async () => { await host.stop(); store.close(); });
+  store.updateSettings({ showSummaryPillsByDefault: false, hotkeys: { toggleDrawer: 'Alt+A' } });
+  function sidebarRow(id, title) {
+    const row = element({ 'data-cascade-id': id });
+    row.link = element({ 'aria-label': title });
+    row.querySelector = sel => {
+      if (sel.includes('inline-edit-input')) return row.editor;
+      if (sel === 'span.truncate.inline-block') return row.label;
+      return sel.startsWith('a[') ? row.link : null;
+    };
+    return row;
+  }
+  const current = sidebarRow('chat', 'Before');
+  const other = sidebarRow('other', 'Old name');
+  const sidebar = [current, other, sidebarRow('unrelated', 'Ignore me')];
+  for (const row of [current, other]) {
+    const conversationId = row.getAttribute('data-cascade-id');
+    store.createAnnotation({
+      scopeId: 'local', conversationId, conversationTitle: row.link.getAttribute('aria-label'),
+      kind: 'bookmark', color: 'sky', tags: [], note: '',
+      anchor: { type: 'message', message: { ...message, conversationId, projectionVersion: 1 }, excerpt: conversationId }
+    });
+  }
+  const ui = await mount(t, [], { host, sidebar });
+  ui.allSessions();
+  assert.deepEqual(ui.groupTitles(), ['▾ Before', '▾ Old name']);
+  const before = store.queryAnnotations();
+  current.link.setAttribute('aria-label', 'Renamed active');
+  await ui.report();
+  assert.deepEqual(ui.groupTitles(), ['▾ Old name', '▾ Renamed active']);
+  other.editor = element();
+  other.link.setAttribute('aria-label', 'Unfinished draft');
+  await ui.report();
+  assert.deepEqual(ui.groupTitles(), ['▾ Old name', '▾ Renamed active']);
+  other.editor = null;
+  other.label = { textContent: 'Renamed other' };
+  await ui.report();
+  assert.deepEqual(ui.groupTitles(), ['▾ Renamed active', '▾ Renamed other']);
+  ui.search('Renamed other');
+  assert.deepEqual(ui.excerpts(), ['other']);
+  ui.search('Old name');
+  assert.deepEqual(ui.excerpts(), []);
+  await ui.report();
+  assert.equal(store.getRevision(), before.revision + 2);
+  assert.deepEqual(store.queryAnnotations().items, before.items);
+  assert.equal(store.db.prepare('SELECT COUNT(*) AS n FROM conversations').get().n, 2);
+
+  // A second window reports a rename before the first window's sidebar catches up.
+  ui.search('');
+  store.upsertConversation({ conversationId: 'other', title: 'Another window' });
+  await delay(15);
+  await ui.report();
+  assert.deepEqual(ui.groupTitles(), ['▾ Another window', '▾ Renamed active']);
+  assert.equal(store.getRevision(), before.revision + 3);
+});
 
 test('drawer follows a restored conversation after startup and after leaving and reopening it', async t => {
   const ui = await mount(t, [], { initialPath: '/', latest: original });
