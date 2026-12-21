@@ -6,7 +6,7 @@
   <p><a href="README.md">简体中文</a> | <strong>English</strong></p>
 </div>
 
-> **Status**: `v0.1.1` core implementation and unit test suite complete (zero external runtime dependencies, Node.js `>= 22.13` with built-in `node:sqlite`). Detailed technical contracts are in [Architecture](docs/ARCHITECTURE.md), [Data Model & Protocol](docs/DATA_MODEL.md), and [UX Specification](docs/UX_SPEC.md) (in Chinese).
+> **Status**: `v0.1.2` core implementation and unit test suite complete (zero external runtime dependencies, Node.js `>= 22.13` with built-in `node:sqlite`). Detailed technical contracts are in [Architecture](docs/ARCHITECTURE.md), [Data Model & Protocol](docs/DATA_MODEL.md), and [UX Specification](docs/UX_SPEC.md) (in Chinese).
 
 ---
 
@@ -78,7 +78,8 @@ Below the search box, choose **Date added** or **Chat order**, then **Asc** or *
 </p>
 
 - **Native Aux Pane**: Switch to the **Annotations** tab in Antigravity's native right-hand Aux Pane for a full-width management view:
-  - Toggle between **Current Session** and **All Sessions**, click any card to scroll directly to its anchor with a pulse highlight (cross-conversation cards automatically navigate to the target conversation and expand collapsed thinking blocks when needed);
+  - Switch between **Current Session** and **All Sessions**. The drawer updates its list when you restore a conversation after restarting Antigravity or switch conversations in the current window.
+  - Click a card to jump to the original text. In long conversations, cards marked **Click to load original** load history in batches until the passage appears, then scroll to it and briefly highlight it. The plugin switches conversations and tries to expand collapsed thinking blocks when needed.
   - Includes a target window selector when multiple Antigravity windows are open, and remains usable offline for browsing, editing, and exporting when CDP is disconnected.
 
 <p align="center">
